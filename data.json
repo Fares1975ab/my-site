@@ -1,0 +1,94 @@
+[
+ [
+  {
+    "id": 1,
+    "title": "مثال 1:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=e^x+2\\)",
+    "video": "https://youtu.be/wyViF5fapec"
+  },
+  {
+    "id": 2,
+    "title": "مثال 2:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=-e^x-3\\)",
+    "video": "https://youtu.be/vxTvxFh9rVw"
+  },
+  {
+    "id": 3,
+    "title": "مثال 3:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=e^x-1\\)",
+    "video": "https://youtu.be/ZnVD-vijkis"
+  },
+  {
+    "id": 4,
+    "title": "مثال 4:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)={-e}^x+4\\)",
+    "video": "https://youtu.be/ah_AGezJKoU"
+  },
+  {
+    "id": 5,
+    "title": "مثال 5:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=e^{-x}-3\\)",
+    "video": "https://youtu.be/jfvJ-aBGdOI"
+  },
+  {
+    "id": 6,
+    "title": "مثال 6:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=-e^{-x}+2\\)",
+    "video": "https://youtu.be/zmI9l7E8tSQ"
+  },
+  {
+    "id": 7,
+    "title": "مثال 7:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=e^{2x}-3\\)",
+    "video": "https://youtu.be/HwPNGv4zJ84"
+  },
+  {
+    "id": 8,
+    "title": "مثال 8:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=3e^{x+1}-1\\)",
+    "video": "https://youtu.be/UsGFQvbpe_o"
+  },
+  {
+    "id": 9,
+    "title": "مثال 9:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=e^{-2x+1}-2\\)",
+    "video": "https://youtu.be/1qM9tLRPd_A"
+  },
+  {
+    "id": 10,
+    "title": "مثال 10:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=(x-1)e^{2x+3}\\)",
+    "video": "https://youtu.be/k9Z4hHu0i1A"
+  },
+  {
+    "id": 11,
+    "title": "مثال 11:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=(x^2-5x+6)e^{x+1}\\)",
+    "video": "https://youtu.be/xLr6oeceUdk"
+  },
+  {
+    "id": 12,
+    "title": "مثال 12:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)=e^{2x}-7e^x+12\\)",
+    "video": "https://youtu.be/lYcoUkAsboA"
+  },
+  {
+    "id": 13,
+    "title": "مثال 13:",
+    "text": "أدرس إشارة العبارة التالية:",
+    "math": "\\(E(x)={-e}^{2x}+5e^x-4\\)",
+    "video": "https://youtu.be/ABkj_eO1qXw"
+  }
+]

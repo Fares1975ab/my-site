@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>إشارة الدالة الأسية</title>
+
+  <!-- ⚡ تحسينات السرعة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://polyfill.io">
+  <link rel="preconnect" href="https://www.youtube.com">
+
+  <!-- الخط والأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    body {
+      background-color: #000; color: #fff;
+      font-family: 'Tajawal', sans-serif;
+      direction: rtl; text-align: right;
+      margin: 0; padding: 0 12px;
+      font-size: clamp(22px, 5vw, 30px);
+      line-height: 1.8; scroll-behavior: smooth;
+    }
+    .filter-bar {
+      position: fixed; top: 0; right: 0; left: 0;
+      background-color: rgba(0,0,0,0.95);
+      border-bottom: 2px solid #00FFFF;
+      padding: 10px; text-align: center; z-index: 999;
+    }
+    .top-status {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;color:lime;font-size:clamp(16px,3vw,22px);}
+    .retry-button,.fullscreen-button {
+      background-color: rgba(255,255,255,0.1); color: #00FFFF;
+      padding: 6px 12px; border: 1px solid #00FFFF;
+      border-radius: 8px; cursor: pointer;
+    }
+    .filter-buttons {margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+    .filter-button {
+      background-color: rgba(0,0,255,0.2); color: yellow;
+      padding: 8px 18px; border: 1px solid #00FFFF;
+      border-radius: 8px; cursor: pointer;
+      transition: background-color .3s ease, transform .2s ease;
+    }
+    .filter-button.active {background-color:#00FFFF;color:#000;font-weight:bold;}
+    .top-title {text-align:center;color:#00FFFF;font-size:clamp(32px,8vw,60px);font-weight:700;margin:110px 0 40px 0;}
+    .content-section {position:relative;background-color:#1a1a1a;padding:30px 0;margin:30px 0;border-radius:12px;border:1px solid #00FFFF;}
+    .highlight-lime {color:lime;font-weight:bold;font-size:1.2em;}
+    .math {display:block;text-align:center;margin:20px 0;color:#FFD700;}
+    .video-button,.done-button {
+      background-color: rgba(0,0,255,0.2); color: yellow;
+      padding: 12px 25px; border: 2px solid #00FFFF;
+      border-radius: 8px; cursor: pointer;
+      display:inline-flex;align-items:center;gap:10px;
+      width:70%;max-width:400px;justify-content:center;margin:10px;
+    }
+    .done-icon {font-size:2em;color:lime;display:none;position:absolute;top:8px;right:12px;}
+    .video-container {display:none;margin:20px auto;width:90%;max-width:800px;aspect-ratio:16/9;}
+    .video-container iframe {width:100%;height:100%;border:none;border-radius:8px;}
+    .center{text-align:center;}
+  </style>
+</head>
+<body>
+
+  <div class="filter-bar">
+    <div class="top-status">
+      <i id="globalDoneIcon" class="fas fa-check-circle" style="display:none;"></i>
+      <span id="progressText">أنجزت 0 من العدد الإجمالي أمثلة</span>
+      <button class="retry-button" onclick="resetProgress()">🔁 إعادة</button>
+      <button class="fullscreen-button" onclick="toggleFullScreen()">⛶ ملء الشاشة</button>
+    </div>
+    <div class="filter-buttons">
+      <button id="btn-all" class="filter-button active" onclick="filterExamples('all')">الكل</button>
+      <button id="btn-undone" class="filter-button" onclick="filterExamples('undone')">غير المنجز</button>
+      <button id="btn-done" class="filter-button" onclick="filterExamples('done')">المنجز</button>
+    </div>
+  </div>
+
+  <div class="top-title">إشارة الدالة الأسية</div>
+  <div id="contentContainer"></div>
+
+  <script defer>
+    let totalExamples = 0;
+
+    fetch('data.json')
+      .then(res => res.json())
+      .then(lessons => {
+        const container = document.getElementById("contentContainer");
+        lessons.forEach(item => {
+          const section = document.createElement("div");
+          section.className = "content-section";
+          if (item.id) section.setAttribute("data-id", item.id);
+
+          // 🟢 Lazy iframe — لا يتم تحميل الفيديو حتى النقر
+          section.innerHTML = `
+            ${item.id ? `<i class="fas fa-check-circle done-icon" id="doneIcon_${item.id}"></i>` : ""}
+            <p class="main-content-text" style="text-align:center;">
+              <span class="highlight-lime" style="font-size:1.5em;">${item.title}</span><br>
+              ${item.text}
+              ${item.math ? `<span class="math">${item.math}</span>` : ""}
+            </p>
+            <div class="center">
+              <button class="video-button" onclick="toggleVideo(this,'${item.video}')">
+                <i class="fas fa-play-circle"></i> إظهار الفيديو
+              </button>
+              <div class="video-container"></div>
+              ${item.id ? `<button class="done-button" id="doneBtn_${item.id}" data-id="${item.id}" onclick="markDone(${item.id})">✅ أكملت</button>` : ""}
+            </div>`;
+          container.appendChild(section);
+        });
+        totalExamples = document.querySelectorAll(".content-section[data-id]").length;
+        updateProgress();
+        if (window.MathJax) MathJax.typesetPromise();
+      });
+
+    // ✅ عند النقر فقط يتم إنشاء iframe فعليًا
+    function toggleVideo(button, videoUrl) {
+      const box = button.nextElementSibling;
+      if (box.style.display === "none" || !box.style.display) {
+        if (!box.querySelector("iframe")) {
+          const iframe = document.createElement("iframe");
+          iframe.src = videoUrl;
+          iframe.loading = "lazy";
+          iframe.allowFullscreen = true;
+          box.appendChild(iframe);
+        }
+        box.style.display = "block";
+        button.innerHTML = '<i class="fas fa-times-circle"></i> إخفاء الفيديو';
+        setTimeout(() => box.scrollIntoView({behavior:"smooth",block:"center"}),200);
+      } else {
+        box.style.display = "none";
+        button.innerHTML = '<i class="fas fa-play-circle"></i> إظهار الفيديو';
+      }
+    }
+
+    function markDone(exampleId) {
+      const pageKey = window.location.pathname;
+      localStorage.setItem(pageKey + "_" + exampleId, "done");
+      document.getElementById("doneBtn_" + exampleId).style.display = "none";
+      document.getElementById("doneIcon_" + exampleId).style.display = "inline-block";
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pageKey = window.location.pathname;
+      let doneCount = 0;
+      document.querySelectorAll(".content-section[data-id]").forEach(section => {
+        const id = section.getAttribute("data-id");
+        if (localStorage.getItem(pageKey + "_" + id) === "done") doneCount++;
+      });
+      document.getElementById("progressText").innerText =
+        `أنجزت ${doneCount} من ${totalExamples} أمثلة`;
+      document.getElementById("globalDoneIcon").style.display =
+        doneCount === totalExamples ? "inline-block" : "none";
+    }
+
+    function resetProgress() {
+      if (confirm("هل أنت متأكد من إعادة المحاولة؟")) {
+        const pageKey = window.location.pathname;
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith(pageKey)) localStorage.removeItem(k);
+        });
+        location.reload();
+      }
+    }
+
+    function filterExamples(type) {
+      document.querySelectorAll(".filter-button").forEach(b => b.classList.remove("active"));
+      document.getElementById("btn-" + type).classList.add("active");
+      const pageKey = window.location.pathname;
+      document.querySelectorAll(".content-section[data-id]").forEach(section => {
+        const id = section.getAttribute("data-id");
+        const done = localStorage.getItem(pageKey + "_" + id) === "done";
+        section.style.display =
+          (type === "all") || (type === "done" && done) || (type === "undone" && !done)
+            ? "block" : "none";
+      });
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+
+    window.onload = updateProgress;
+  </script>
+
+  <!-- 🧩 تحميل MathJax في النهاية -->
+  <script async src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</body>
+</html>
